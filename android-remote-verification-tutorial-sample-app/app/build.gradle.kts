@@ -5,7 +5,11 @@ plugins {
 
 android {
     namespace = "com.example.mobileverifiertutorial"
-    compileSdk = 36
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
 
     defaultConfig {
         // Replace this with a package name you own before running on a real
