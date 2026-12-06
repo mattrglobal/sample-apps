@@ -14,6 +14,9 @@ if (!MATTR_WEBHOOK_ID) {
 }
 
 /* Fetch JWKS from MATTR tenant for webhook signature verification
+ *
+ * This app receives MATTR VII Webhooks v2 events, so it fetches the keys from
+ * the /v2/webhooks/jwks endpoint.
  * 
  * The JWKS is relatively static and does only change in rare occasions, like
  * key rotations. We only fetch the JWKS once on startup of the app.
@@ -26,7 +29,7 @@ if (!MATTR_WEBHOOK_ID) {
  *     [keyId]: { key: jwk } 
  *   }
  */
-const jwksUrl = `${MATTR_TENANT_URL}/v1/webhooks/jwks`
+const jwksUrl = `${MATTR_TENANT_URL}/v2/webhooks/jwks`
 const response = await fetch(jwksUrl)
 if (!response.ok) {
   throw new Error(`Failed to fetch JWKS: ${response.status} ${response.statusText}`)
