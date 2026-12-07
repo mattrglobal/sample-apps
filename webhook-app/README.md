@@ -2,7 +2,7 @@
 
 ## Description
 
-This project provides a webhook receiver for MATTR VII webhooks with HTTP signature validation. It can be used to receive and verify webhook events from your MATTR VII tenant.
+This project provides a webhook receiver for MATTR VII Webhooks v2 with HTTP signature validation. It can be used to receive and verify webhook events from your MATTR VII tenant.
 
 ## Prerequisites
 
@@ -24,7 +24,7 @@ PORT=7311
 
 ### MATTR VII Configuration
 
-You will need to configure a Webhook on your MATTR VII tenant. Refer to the MATTR Learn [Webhooks tutorial](https://learn.mattr.global/docs/platform-management/webhooks-tutorial) for step-by-step instructions on how to configure a Webhook to send events to this sample app webhook receiver.
+You will need to create a Webhooks v2 subscription on your MATTR VII tenant using the `POST /v2/webhooks` endpoint of the MATTR VII API. Webhooks v2 is not supported in the MATTR Portal. Refer to the MATTR Learn [Webhooks tutorial](https://learn.mattr.global/docs/issuance/webhooks/tutorial) for step-by-step instructions on how to configure a Webhook to send events to this sample app webhook receiver.
 
 ### Exposing the webhook receiver
 
