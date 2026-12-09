@@ -1,5 +1,6 @@
 [
   {
+    "externalUserId": "cust-48213",
     "licenseNumber": "DL-123456",
     "resident_address": "123 Main St, Anytown, USA",
     "resident_city": "Springfield",
@@ -7,6 +8,7 @@
     "resident_postal_code": "62701"
   },
   {
+    "externalUserId": "cust-77105",
     "licenseNumber": "DL-789012",
     "resident_address": "456 Oak Avenue, Downtown",
     "resident_city": "Portland",
@@ -14,6 +16,7 @@
     "resident_postal_code": "97201"
   },
   {
+    "externalUserId": "cust-30962",
     "licenseNumber": "DL-345678",
     "resident_address": "789 Pine Boulevard, Uptown",
     "resident_city": "Austin",

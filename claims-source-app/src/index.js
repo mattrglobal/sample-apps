@@ -14,10 +14,11 @@ app.get('/claims', (req, res) => {
     return res.status(401).json({ error: "Unauthorized" });
   }
 
-  // The Claims source tutorial queries by `licenseNumber`. The Claim sets
-  // tutorial queries by `recordId`, which MATTR VII maps from the claim set
-  // identifier on the credential offer.
-  const { licenseNumber, recordId } = req.query;
+  // The Claims source tutorial queries by `licenseNumber`. The Users tutorial
+  // queries by `externalUserId`, which MATTR VII maps from the claims stored on
+  // the user. The Claim sets tutorial queries by `recordId`, which MATTR VII
+  // maps from the claim set identifier on the credential offer.
+  const { externalUserId, licenseNumber, recordId } = req.query;
 
   // Query your database. In a production use case, you would connect
   // to your user database, we are simply searching in a local JSON file.
@@ -36,17 +37,19 @@ app.get('/claims', (req, res) => {
     return res.json(record)
   }
 
-  const user = database.find((user) => user.licenseNumber === licenseNumber)
+  const [key, value] = externalUserId
+    ? ["externalUserId", externalUserId]
+    : ["licenseNumber", licenseNumber]
+  const user = database.find((user) => user[key] === value)
 
-  // Return 404 Not Found when there is no user with the provided license
-  // number.
+  // Return 404 Not Found when there is no user with the provided identifier.
   if (!user) {
-    console.error(`User not found with licenseNumber "${licenseNumber}"`)
+    console.error(`User not found with ${key} "${value}"`)
     return res.status(404).json({ error: "User not found" });
   }
 
   // Debug logs for the user data that are return to be used as claims.
-  console.log(`Returning user data for "${licenseNumber}"`);
+  console.log(`Returning user data for ${key} "${value}"`);
   console.log(user)
 
   res.json(user)
