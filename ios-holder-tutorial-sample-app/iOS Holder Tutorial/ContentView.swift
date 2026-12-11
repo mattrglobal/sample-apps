@@ -77,6 +77,18 @@ struct ContentView: View {
                await viewModel.initialize()
            }
        }
+       // Claim Credential - Step 4.5: Display an alert when credential retrieval fails
+       .alert(
+           "Failed to retrieve credentials",
+           isPresented: Binding(
+               get: { viewModel.retrieveCredentialsError != nil },
+               set: { if !$0 { viewModel.retrieveCredentialsError = nil } }
+           )
+       ) {
+           Button("OK", role: .cancel) {}
+       } message: {
+           Text(viewModel.retrieveCredentialsError ?? "")
+       }
    }
 
    // MARK: - Credential Retrieval Views
@@ -205,6 +217,7 @@ struct ContentView: View {
 
    // Claim Credential - Step 4.1: Add retrievedCredentials var
     var retrievedCredentials: [MobileCredential] = []
+    var retrieveCredentialsError: String?
 
 
    // Proximity Presentation - Step 1.2: Create deviceEngagementString and proximityPresentationSession variables
@@ -326,6 +339,9 @@ extension ViewModel {
                }
            } catch {
                print(error.localizedDescription)
+               // Return to the home screen and display the error in an alert
+               navigationPath = NavigationPath()
+               retrieveCredentialsError = error.localizedDescription
            }
        }
    }
