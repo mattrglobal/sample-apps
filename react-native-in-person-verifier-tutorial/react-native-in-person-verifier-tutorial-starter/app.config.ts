@@ -8,11 +8,6 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
 	orientation: "portrait",
 	icon: "./assets/icon.png",
 	userInterfaceStyle: "light",
-	splash: {
-		image: "./assets/splash.png",
-		resizeMode: "contain",
-		backgroundColor: "#ffffff",
-	},
 	ios: {
 		// Update the bundle identifier
 		bundleIdentifier: "",
@@ -28,6 +23,14 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
 		},
 	},
 	plugins: [
+		[
+			"expo-splash-screen",
+			{
+				image: "./assets/splash.png",
+				resizeMode: "contain",
+				backgroundColor: "#ffffff",
+			},
+		],
 		// Configure the app plugins
 		/*
 		 * withMobileCredentialAndroidVerifierSdk plugin handles the Android SDK setup according to

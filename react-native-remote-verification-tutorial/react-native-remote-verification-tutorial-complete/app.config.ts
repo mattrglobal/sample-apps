@@ -10,11 +10,6 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
 	userInterfaceStyle: "light",
 	// Update the scheme property
 	scheme: "",
-	splash: {
-		image: "./assets/splash.png",
-		resizeMode: "contain",
-		backgroundColor: "#ffffff",
-	},
 	ios: {
 		// Update the bundle identifier
 		bundleIdentifier: "",
@@ -28,6 +23,14 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
 		},
 	},
 	plugins: [
+		[
+			"expo-splash-screen",
+			{
+				image: "./assets/splash.png",
+				resizeMode: "contain",
+				backgroundColor: "#ffffff",
+			},
+		],
 		// Adds the Maven repository that hosts the native Android Verifier SDK.
 		"./withMobileCredentialAndroidVerifierSdk",
 		// Declares the SDK's OpenID4VP callback activity so the wallet can redirect back to this app
@@ -40,7 +43,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
 					minSdkVersion: 24,
 					compileSdkVersion: 36,
 					targetSdkVersion: 34,
-					kotlinVersion: "2.0.21",
+					kotlinVersion: "2.1.20",
 				},
 			},
 		],
