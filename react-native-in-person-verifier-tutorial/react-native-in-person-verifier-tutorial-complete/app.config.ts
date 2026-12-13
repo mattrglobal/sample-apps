@@ -8,11 +8,6 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
 	orientation: "portrait",
 	icon: "./assets/icon.png",
 	userInterfaceStyle: "light",
-	splash: {
-		image: "./assets/splash.png",
-		resizeMode: "contain",
-		backgroundColor: "#ffffff",
-	},
 	ios: {
 		bundleIdentifier: "global.mattr.learn.rnmdocsverifiersampleapp",
 		infoPlist: {
@@ -31,6 +26,14 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
 		},
 	},
 	plugins: [
+		[
+			"expo-splash-screen",
+			{
+				image: "./assets/splash.png",
+				resizeMode: "contain",
+				backgroundColor: "#ffffff",
+			},
+		],
 		"./withMobileCredentialAndroidVerifierSdk",
 		[
 			"expo-build-properties",
@@ -39,7 +42,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
 					minSdkVersion: 24,
 					compileSdkVersion: 36,
 					targetSdkVersion: 34,
-					kotlinVersion: "2.0.21",
+					kotlinVersion: "2.1.20",
 				},
 			},
 		],

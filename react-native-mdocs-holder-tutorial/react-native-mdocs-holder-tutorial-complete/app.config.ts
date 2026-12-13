@@ -9,11 +9,6 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
 	scheme: "mdoc-openid4vp",
 	orientation: "portrait",
 	icon: "./assets/icon.png",
-	splash: {
-		image: "./assets/splash.png",
-		resizeMode: "contain",
-		backgroundColor: "#ffffff",
-	},
 	ios: {
 		// Update the bundle identifier
 		bundleIdentifier:
@@ -54,13 +49,21 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
 		],
 	},
 	plugins: [
+		[
+			"expo-splash-screen",
+			{
+				image: "./assets/splash.png",
+				resizeMode: "contain",
+				backgroundColor: "#ffffff",
+			},
+		],
 		"expo-router",
 		"expo-web-browser",
 		[
 			"expo-build-properties",
 			{
 				ios: {
-					deploymentTarget: "15.1",
+					deploymentTarget: "16.4",
 				},
 			},
 		],

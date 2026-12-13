@@ -174,7 +174,7 @@ export const styles = StyleSheet.create({
     borderColor: "#fff",
   },
   qrOverlay: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     justifyContent: "center",
     alignItems: "center",
     pointerEvents: "none",

@@ -10,11 +10,6 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
 	userInterfaceStyle: "light",
 	// Add the custom URL scheme used for the wallet redirect
 	scheme: "",
-	splash: {
-		image: "./assets/splash.png",
-		resizeMode: "contain",
-		backgroundColor: "#ffffff",
-	},
 	ios: {
 		// Update the bundle identifier
 		bundleIdentifier: "",
@@ -28,6 +23,14 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
 		},
 	},
 	plugins: [
+		[
+			"expo-splash-screen",
+			{
+				image: "./assets/splash.png",
+				resizeMode: "contain",
+				backgroundColor: "#ffffff",
+			},
+		],
 		// Configure the app plugins
 	],
 });
