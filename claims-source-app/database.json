@@ -24,6 +24,12 @@
     "resident_postal_code": "73301"
   },
   {
+    "externalUserId": "cust-50417",
+    "given_name": "Alex",
+    "family_name": "Rivera",
+    "resident_address": "1 Example Street, Springfield"
+  },
+  {
     "recordId": "BC-1001",
     "given_name": "Alex",
     "family_name": "Rivera",

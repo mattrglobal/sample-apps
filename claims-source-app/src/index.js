@@ -14,9 +14,9 @@ app.get('/claims', (req, res) => {
     return res.status(401).json({ error: "Unauthorized" });
   }
 
-  // The Claims source tutorial queries by `licenseNumber`. The Users tutorial
-  // queries by `externalUserId`, which MATTR VII maps from the claims stored on
-  // the user. The Claim sets tutorial queries by `recordId`, which MATTR VII
+  // The Claims source tutorial queries by `licenseNumber`. The Users and
+  // Credential update tutorials query by `externalUserId`, which MATTR VII maps
+  // from the claims stored on the user. The Claim sets tutorial queries by `recordId`, which MATTR VII
   // maps from the claim set identifier on the credential offer.
   const { externalUserId, licenseNumber, recordId } = req.query;
 
