@@ -46,15 +46,19 @@ import global.mattr.mobilecredential.holder.issuance.dto.DiscoveredCredentialOff
 import global.mattr.mobilecredential.holder.issuance.dto.RetrieveCredentialResult
 import global.mattr.mobilecredential.holder.platformconfig.PlatformConfiguration
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import java.net.URL
 
 class MainActivity : ComponentActivity() {
+    // Completes when SDK initialization finishes, so later work can wait for it
+    lateinit var initialization: Job
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         // Claim Credential - Step 1.2: Initialize the SDK
-        lifecycleScope.launch {
+        initialization = lifecycleScope.launch {
             // From Android Holder SDK v8.0.0, the SDK requires an SDK Backend on a MATTR VII tenant. Initialization
             // registers this app instance with the tenant and obtains a license, so a PlatformConfiguration
             // pointing at your tenant and Holder Application is required.
@@ -113,6 +117,9 @@ class MainActivity : ComponentActivity() {
                             // Claim Credential - Step 4.9: Add "Retrieved Credential" screen call
                             RetrievedCredentialsScreen()
                         }
+                        composable("storedCredentials") {
+                            StoredCredentialsScreen()
+                        }
                         composable("presentationQr") {
                             // Proximity Presentation - Step 1.2: Add "QR Presentation" screen call
                             PresentationQrScreen(this@MainActivity, navController)
@@ -156,6 +163,10 @@ fun HomeScreen(activity: Activity, navController: NavController) {
         // Proximity Presentation - Step 1.3: Add button for starting the credentials presentation workflow
         Button(onClick = { navController.navigate("presentationQr") }, Modifier.fillMaxWidth()) {
             Text("Present Credentials")
+        }
+
+        Button(onClick = { navController.navigate("storedCredentials") }, Modifier.fillMaxWidth()) {
+            Text("View Stored Credentials")
         }
 
         // Claim Credential - Step 3.3: Display discovered credential offer
@@ -236,6 +247,9 @@ private fun onRetrieveCredentials(
                     }
                 }
             }
+
+            // Credential Update: replace earlier copies of the credentials just claimed
+            replaceEarlierCopies(SharedData.retrievedCredentials)
 
             navController.navigate("retrievedCredential")
             SharedData.discoveredCredentialOffer = null

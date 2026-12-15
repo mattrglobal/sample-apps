@@ -18,6 +18,10 @@ struct ContentView: View {
                }
                .padding()
                createQRCodeButton
+               Button("View Stored Credentials") {
+                   viewModel.navigationPath.append(NavigationState.storedCredentials)
+               }
+               .padding()
                if viewModel.shouldDisplayOnlinePresentation {
                    Button("View Online Presentation Session") {
                        viewModel.navigationPath.append(NavigationState.onlinePresentation)
@@ -38,6 +42,8 @@ struct ContentView: View {
                    transactionCodeInputView
                case .retrievedCredentials:
                    retrievedCredentialsView
+               case .storedCredentials:
+                   StoredCredentialsView(viewModel: viewModel)
                case .onlinePresentation:
                    // Online Presentation - Step 3.3: Display online presentation view
                    PresentCredentialsView(
@@ -88,6 +94,18 @@ struct ContentView: View {
            Button("OK", role: .cancel) {}
        } message: {
            Text(viewModel.retrieveCredentialsError ?? "")
+       }
+       // Display the result of a credential update check
+       .alert(
+           "Credential update",
+           isPresented: Binding(
+               get: { viewModel.updateCheckMessage != nil },
+               set: { if !$0 { viewModel.updateCheckMessage = nil } }
+           )
+       ) {
+           Button("OK", role: .cancel) {}
+       } message: {
+           Text(viewModel.updateCheckMessage ?? "")
        }
    }
 
@@ -219,6 +237,10 @@ struct ContentView: View {
     var retrievedCredentials: [MobileCredential] = []
     var retrieveCredentialsError: String?
 
+   // Stored credentials and the result of the latest credential update check
+    var storedCredentials: [MobileCredential] = []
+    var updateCheckMessage: String?
+
 
    // Proximity Presentation - Step 1.2: Create deviceEngagementString and proximityPresentationSession variables
     var deviceEngagementString: String?
@@ -332,6 +354,8 @@ extension ViewModel {
                            break
                        }
                    }
+                   // Credential Update: replace earlier copies of the credentials just claimed
+                   await replaceEarlierCopies(of: credentials)
                    self.retrievedCredentials = credentials
                    // Clear navigation stack and display retrievedCredentials view
                    navigationPath = NavigationPath()
@@ -344,6 +368,56 @@ extension ViewModel {
                retrieveCredentialsError = error.localizedDescription
            }
        }
+   }
+}
+
+// MARK: - Stored Credentials
+
+extension ViewModel {
+   @MainActor
+   func loadStoredCredentials() async {
+       do {
+           // getCredentials returns metadata only, so read each credential to display its claims
+           var credentials: [MobileCredential] = []
+           for metadata in try mobileCredentialHolder.getCredentials() {
+               if let credential = try? await mobileCredentialHolder.getCredential(
+                   credentialId: metadata.id,
+                   fetchUpdatedStatusList: false
+               ) {
+                   credentials.append(credential)
+               }
+           }
+           storedCredentials = credentials
+       } catch {
+           print(error)
+       }
+   }
+
+   @MainActor
+   func deleteCredential(id: String) async {
+       do {
+           try mobileCredentialHolder.deleteCredential(id: id)
+       } catch {
+           print(error)
+       }
+       await loadStoredCredentials()
+   }
+}
+
+// MARK: - Credential Update
+
+extension ViewModel {
+   // Credential Update: called after credentials are claimed. The "Update a credential with a
+   // pre-authorized offer" tutorial on MATTR Learn adds the logic that deletes earlier copies.
+   @MainActor
+   func replaceEarlierCopies(of retrievedCredentials: [MobileCredential]) async {
+   }
+
+   // Credential Update: called by the "Check for updates" button. The "Keep credentials current
+   // with refresh tokens" tutorial on MATTR Learn adds the logic that checks for updates.
+   @MainActor
+   func checkForUpdates() async {
+       updateCheckMessage = "Checking for updates is not implemented yet."
    }
 }
 
@@ -449,6 +523,7 @@ enum NavigationState: Hashable {
    case credentialOffer
    case transactionCodeInput
    case retrievedCredentials
+   case storedCredentials
    case onlinePresentation
    case presentCredentials
    case proximityPresentation
