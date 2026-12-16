@@ -73,6 +73,10 @@ struct ContentView: View {
            // Online Presentation - Step 2.4: Create session from request URI
            .onOpenURL { url in
                Task {
+                   // A link can launch the app before the SDK finishes initializing
+                   while !MobileCredentialHolder.shared.initialized {
+                       try? await Task.sleep(for: .milliseconds(100))
+                   }
                    await viewModel.createOnlinePresentationSession(authorizationRequestURI: url.absoluteString)
                }
                // Navigate to online presentation view
