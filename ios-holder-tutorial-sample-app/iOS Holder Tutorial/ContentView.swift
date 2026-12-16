@@ -73,6 +73,10 @@ struct ContentView: View {
            // Online Presentation - Step 2.4: Create session from request URI
            .onOpenURL { url in
                Task {
+                   // A link can launch the app before the SDK finishes initializing
+                   while !MobileCredentialHolder.shared.initialized {
+                       try? await Task.sleep(for: .milliseconds(100))
+                   }
                    await viewModel.createOnlinePresentationSession(authorizationRequestURI: url.absoluteString)
                }
                // Navigate to online presentation view
@@ -267,10 +271,6 @@ struct ContentView: View {
         mobileCredentialHolder = MobileCredentialHolder.shared
     }
 
-   // `initialize` is asynchronous, so it runs in an async method called from the view's `.task`
-   // modifier when the view appears. From v7.0.0, initialize requires a PlatformConfiguration. On first
-   // launch it registers this app instance with the tenant and obtains a license, so it can throw
-   // failedToRegister and invalidLicense.
     @MainActor
     func initialize() async {
         do {
