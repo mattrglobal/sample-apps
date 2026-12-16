@@ -267,10 +267,6 @@ struct ContentView: View {
         mobileCredentialHolder = MobileCredentialHolder.shared
     }
 
-   // `initialize` is asynchronous, so it runs in an async method called from the view's `.task`
-   // modifier when the view appears. From v7.0.0, initialize requires a PlatformConfiguration. On first
-   // launch it registers this app instance with the tenant and obtains a license, so it can throw
-   // failedToRegister and invalidLicense.
     @MainActor
     func initialize() async {
         do {
