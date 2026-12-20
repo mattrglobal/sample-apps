@@ -30,7 +30,7 @@
 		"react-native-vision-camera": "^4.6.3"
 	},
 	"devDependencies": {
-		"@babel/core": "^7.29.0",
+		"@babel/core": "^8.1.8",
 		"@biomejs/biome": "^2.6.4",
 		"@types/react": "~19.2.10",
 		"typescript": "~6.0.3"
