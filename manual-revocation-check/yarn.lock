@@ -100,14 +100,14 @@ __metadata:
   linkType: hard
 
 "cbor-x@npm:^1.6.0":
-  version: 1.6.9
-  resolution: "cbor-x@npm:1.6.9"
+  version: 1.6.10
+  resolution: "cbor-x@npm:1.6.10"
   dependencies:
     cbor-extract: "npm:^2.2.3"
   dependenciesMeta:
     cbor-extract:
       optional: true
-  checksum: 10c0/6b123d60dacfb956ec7b8d91de15e59e963a09f8d9f3a1b7a64ecf48d19c1288e7ef3e0c3feaa6f6acfa996c0aaa009bc05826729af15538accdff8fb8c9e03b
+  checksum: 10c0/fca6afd6464126cc892f8c318f735324d90a29fe2abc05792a43a60329633cac200a18d105955924d38da0fecb0917b44acb1577fe76407c7124571b93516dfa
   languageName: node
   linkType: hard
 
@@ -244,9 +244,9 @@ __metadata:
   linkType: hard
 
 "tar@npm:^8.0.2":
-  version: 8.1.7
-  resolution: "tar@npm:8.1.7"
-  checksum: 10c0/58a86ff76dc84a473b10fda1b42e1c52cf7813e48740ae864fe0468946f02cdab782a6cd1915d421b3a1ab23b3248bf62915ebcf22a843d50c17a8c4f117aa66
+  version: 8.2.0
+  resolution: "tar@npm:8.2.0"
+  checksum: 10c0/3889ebf129a4fdddc324007fa6e4414dfb859f29b54970f523adc5c96cd72052a14d8bf541adbbf7347e467ab101f6e6e6eaa6bf662338cd5586c200514d50d6
   languageName: node
   linkType: hard
 
