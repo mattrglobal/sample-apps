@@ -17,6 +17,6 @@
   "type": "module",
   "devDependencies": {
     "concurrently": "^10.0.6",
-    "nodemon": "^3.1.10"
+    "nodemon": "^3.1.15"
   }
 }
